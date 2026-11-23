@@ -1,4 +1,4 @@
-"""Коннекторы источников OA (заглушки для каркаса)."""
+"""Коннекторы источников OA (arXiv — рабочий; остальные — заглушки)."""
 
 from .base import OAConnector
 from .arxiv_stub import ArxivConnector
