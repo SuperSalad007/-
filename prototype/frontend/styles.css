@@ -87,6 +87,19 @@ button {
 
 button:hover { filter: brightness(1.05); }
 
+button.btn-secondary {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+button.btn-secondary:hover { background: var(--accent-soft); filter: none; }
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
 .status {
   min-height: 1.25rem;
   margin: 0.75rem 0 0;

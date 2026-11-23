@@ -1,13 +1,15 @@
-"""In-memory хранилище каркаса (позже: SQLite + Chroma)."""
+"""In-memory хранилище + опциональный векторный поиск (Chroma)."""
 
 from __future__ import annotations
 
 import json
+import logging
 import re
 from collections import defaultdict
 from pathlib import Path
 
 from .chunking import build_chunks_for_paper
+from .embeddings import embedding_index
 from .models import (
     CCSNode,
     DirectionHit,
@@ -19,6 +21,8 @@ from .models import (
     StatsResponse,
     YearStat,
 )
+
+logger = logging.getLogger(__name__)
 
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "data"
@@ -73,6 +77,7 @@ class Store:
         self.papers: dict[str, Paper] = {}
         self.chunks: list[dict] = []
         self.ccs_nodes: dict[str, CCSNode] = {}
+        self.search_backend = "jaccard"
         self._load_seed()
 
     def _load_seed(self) -> None:
@@ -88,6 +93,9 @@ class Store:
                 if not paper.is_oa:
                     continue
                 self.upsert_paper(paper)
+        # если Chroma поднялась после seed — убедимся, что бэкенд отмечен
+        if embedding_index.ready:
+            self.search_backend = "chroma"
 
     def upsert_paper(self, paper: Paper) -> int:
         if not paper.is_oa or not paper.url_oa:
@@ -98,6 +106,10 @@ class Store:
             paper.id, paper.title, paper.abstract, paper.fulltext
         )
         self.chunks.extend(new_chunks)
+        embedding_index.delete_paper(paper.id)
+        embedding_index.upsert_chunks(new_chunks)
+        if embedding_index.ready:
+            self.search_backend = "chroma"
         return len(new_chunks)
 
     def find_directions(self, query: str, top_k: int = 3) -> list[DirectionHit]:
@@ -114,12 +126,10 @@ class Store:
         scored.sort(key=lambda x: x.score, reverse=True)
         return [d for d in scored if d.score > 0][:top_k] or scored[:top_k]
 
-    def search(self, query: str, top_n: int = 10) -> tuple[list[DirectionHit], list[SearchResultItem]]:
-        directions = self.find_directions(query)
-        direction_ids = {d.ccs_id for d in directions if d.score >= 0.15}
+    def _score_chunks_jaccard(
+        self, query: str, direction_ids: set[str]
+    ) -> tuple[dict[str, float], dict[str, set[str]], dict[str, float], dict[str, float]]:
         q = _expand_tokens(_tokenize(query))
-
-        # score по чанкам
         paper_scores: dict[str, float] = defaultdict(float)
         paper_signals: dict[str, set[str]] = defaultdict(set)
         abstract_scores: dict[str, float] = defaultdict(float)
@@ -128,13 +138,11 @@ class Store:
         for chunk in self.chunks:
             base = _overlap_score(q, _tokenize(chunk["text"]))
             if chunk["chunk_type"] == "abstract":
-                base *= 1.25  # повышенный вес уровня 1
+                base *= 1.25
             paper = self.papers.get(chunk["paper_id"])
             if not paper:
                 continue
-            boost = 1.0
-            if direction_ids and set(paper.ccs_labels) & direction_ids:
-                boost = 1.15  # мягкий буст CCS
+            boost = 1.15 if direction_ids and set(paper.ccs_labels) & direction_ids else 1.0
             score = base * boost
             if score <= 0.02:
                 continue
@@ -144,7 +152,62 @@ class Store:
                 abstract_scores[paper.id] = max(abstract_scores[paper.id], score)
             else:
                 body_scores[paper.id] = max(body_scores[paper.id], score)
+        return paper_scores, paper_signals, abstract_scores, body_scores
 
+    def _score_chunks_chroma(
+        self, query: str, direction_ids: set[str]
+    ) -> tuple[dict[str, float], dict[str, set[str]], dict[str, float], dict[str, float]] | None:
+        hits = embedding_index.query(query, n_results=min(80, max(20, len(self.chunks))))
+        if not hits:
+            return None
+        paper_scores: dict[str, float] = defaultdict(float)
+        paper_signals: dict[str, set[str]] = defaultdict(set)
+        abstract_scores: dict[str, float] = defaultdict(float)
+        body_scores: dict[str, float] = defaultdict(float)
+
+        for hit in hits:
+            pid = hit.get("paper_id")
+            paper = self.papers.get(pid) if pid else None
+            if not paper:
+                continue
+            base = float(hit["score"])
+            ctype = hit.get("chunk_type") or "body"
+            if ctype == "abstract":
+                base *= 1.15
+            boost = 1.1 if direction_ids and set(paper.ccs_labels) & direction_ids else 1.0
+            score = max(0.0, min(1.0, base * boost))
+            if score <= 0.05:
+                continue
+            paper_scores[paper.id] = max(paper_scores[paper.id], score)
+            paper_signals[paper.id].add(ctype)
+            if ctype == "abstract":
+                abstract_scores[paper.id] = max(abstract_scores[paper.id], score)
+            else:
+                body_scores[paper.id] = max(body_scores[paper.id], score)
+
+        if not paper_scores:
+            return None
+        self.search_backend = "chroma"
+        return paper_scores, paper_signals, abstract_scores, body_scores
+
+    def search(self, query: str, top_n: int = 10) -> tuple[list[DirectionHit], list[SearchResultItem]]:
+        directions = self.find_directions(query)
+        direction_ids = {d.ccs_id for d in directions if d.score >= 0.15}
+
+        scored = None
+        if embedding_index.ensure():
+            # ленивая доиндексация, если коллекция пуста после сбоя на старте
+            if embedding_index.count() == 0 and self.chunks:
+                logger.info("Reindexing %s chunks into Chroma", len(self.chunks))
+                for pid in list(self.papers.keys()):
+                    embedding_index.delete_paper(pid)
+                embedding_index.upsert_chunks(self.chunks)
+            scored = self._score_chunks_chroma(query, direction_ids)
+        if scored is None:
+            self.search_backend = "jaccard"
+            scored = self._score_chunks_jaccard(query, direction_ids)
+
+        paper_scores, paper_signals, abstract_scores, body_scores = scored
         ranked = sorted(paper_scores.items(), key=lambda x: x[1], reverse=True)[:top_n]
         results: list[SearchResultItem] = []
         for i, (pid, score) in enumerate(ranked, start=1):
@@ -158,9 +221,11 @@ class Store:
                 signal = SignalLevel.abstract
 
             a, b = abstract_scores[pid], body_scores[pid]
-            if a >= 0.18 and b >= 0.12:
+            # пороги: для cosine similarity ниже, чем у Jaccard-заглушки
+            high_a, high_b, med = (0.45, 0.35, 0.28) if self.search_backend == "chroma" else (0.18, 0.12, 0.1)
+            if a >= high_a and b >= high_b:
                 rel = RelevanceStatus.high
-            elif max(a, b) >= 0.1:
+            elif max(a, b) >= med:
                 rel = RelevanceStatus.medium
             else:
                 rel = RelevanceStatus.low

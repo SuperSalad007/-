@@ -6,6 +6,7 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 
+from .connectors import ArxivConnector
 from .models import IngestRequest, IngestResponse, SearchResponse, StatsResponse
 from .store import store
 
@@ -40,6 +41,7 @@ def health() -> dict:
         "papers": len(store.papers),
         "chunks": len(store.chunks),
         "ccs_nodes": len(store.ccs_nodes),
+        "search_backend": store.search_backend,
     }
 
 
@@ -55,6 +57,39 @@ def ingest(payload: IngestRequest) -> IngestResponse:
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     return IngestResponse(ok=True, paper_id=paper.id, chunks_created=n, message="accepted")
+
+
+@app.post("/ingest/arxiv")
+def ingest_arxiv(
+    q: str = Query(..., min_length=2, description="Запрос к arXiv"),
+    limit: int = Query(20, ge=1, le=50),
+) -> dict:
+    try:
+        papers = ArxivConnector().fetch(q, limit=limit)
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"arXiv API error: {exc}") from exc
+
+    accepted = 0
+    chunks_total = 0
+    paper_ids: list[str] = []
+    for paper in papers:
+        try:
+            n = store.upsert_paper(paper)
+        except ValueError:
+            continue
+        accepted += 1
+        chunks_total += n
+        paper_ids.append(paper.id)
+
+    return {
+        "ok": True,
+        "query": q,
+        "fetched": len(papers),
+        "accepted": accepted,
+        "chunks_created": chunks_total,
+        "paper_ids": paper_ids,
+        "papers_total": len(store.papers),
+    }
 
 
 @app.get("/search", response_model=SearchResponse)

@@ -1,14 +1,15 @@
 # Каркас прототипа ИС подбора OA-источников
 
-Клиент: строка запроса → близкие ACM CCS → топ-10 статей со ссылками OA → статистика за 3 / 5 / 10 / 15 лет.  
-Сервер: ingest с фильтром OA, чанкинг abstract+fulltext, поиск по чанкам (на каркасе — лексическое сходство Jaccard как заглушка эмбеддингов).  
+Клиент: строка запроса → близкие ACM CCS → топ-10 статей со ссылками OA → гистограмма по годам (горизонт 3 / 5 / 10 / 15).  
+Сервер: ingest с фильтром OA, чанкинг abstract+fulltext, поиск по чанкам через **sentence-transformers + Chroma** (fallback — Jaccard).  
 Фронт отдаётся **тем же** FastAPI — второй сервер на порту 5500 не нужен.
 
 ## Структура
 
 ```
 prototype/
-  backend/app/          FastAPI, модели, store, chunking, connectors/*
+  backend/app/          FastAPI, модели, store, embeddings, chunking, connectors/*
+  backend/data/chroma/  локальный индекс Chroma (в .gitignore)
   data/                 ccs_seed.json, papers_seed.json (демо-корпус)
   frontend/             одна страница поиска (раздаётся с / )
   README.md
@@ -23,10 +24,10 @@ cd prototype\backend
 py -3 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-uvicorn app.main:app --reload --host 127.0.0.1 --port 8080
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8080
 ```
 
-Если команда `python` не находится, используйте `py -3`.
+Первый запуск скачает модель `paraphrase-multilingual-MiniLM-L12-v2` (нужен интернет). Пока модель не готова, `/search` работает Jaccard-fallback; в `/health` поле `search_backend`: `chroma` или `jaccard`.
 
 Откройте в браузере:
 
@@ -34,29 +35,16 @@ uvicorn app.main:app --reload --host 127.0.0.1 --port 8080
 - health: http://127.0.0.1:8080/health
 - docs: http://127.0.0.1:8080/docs
 
-Демо-запрос на странице: «семантический поиск научных публикаций».
+Демо-запрос на странице: «семантический поиск научных публикаций». Кнопка **«Загрузить с arXiv»** тянет до 20 OA-препринтов в корпус.
 
 API по умолчанию берётся из `window.location.origin`. При необходимости:  
 `localStorage.setItem('apiBase', 'http://127.0.0.1:8080')`.
 
 ### Если снова WinError 10013
 
-Порт занят или зарезервирован Windows. Попробуйте другой:
-
 ```powershell
 uvicorn app.main:app --reload --host 127.0.0.1 --port 8765
 ```
-
-и откройте http://127.0.0.1:8765/
-
-Проверка занятых/исключённых диапазонов:
-
-```powershell
-netstat -ano | findstr :8080
-netsh interface ipv4 show excludedportrange protocol=tcp
-```
-
-Не открывайте старый адрес `http://127.0.0.1:5500/` — отдельный `http.server` больше не нужен (ошибка `-102` как раз из‑за незапущенного 5500).
 
 ## Почему такой стек (кратко)
 
@@ -64,8 +52,7 @@ netsh interface ipv4 show excludedportrange protocol=tcp
 |---------|-------------------------|
 | Python + FastAPI | Быстрый прототип NLP/API; Flask беднее контрактами, Django тяжелее |
 | SQLite позже / сейчас memory+JSON seed | Для каркаса достаточно; связи Paper–Chunk–CCS сохраняются в моделях |
-| Chroma + sentence-transformers (следующий этап) | В `requirements.txt` закомментированы; каркас ищет Jaccard-ом без тяжёлых моделей |
-| Multilingual MiniLM (план) | Только EN ломает RU-запросы; облачный API = ключи |
+| Chroma + multilingual MiniLM | Заявленный семантический поиск RU/EN; Jaccard остаётся fallback |
 | Только OA (`is_oa` + `url_oa`) | Иначе нет легального full text для уровня 2 |
 | Порт 8080 | 8000 часто блокируется Windows (10013) |
 
@@ -74,31 +61,19 @@ netsh interface ipv4 show excludedportrange protocol=tcp
 ## OA-фильтр
 
 `POST /ingest` отклоняет записи без `is_oa=true` или без `url_oa`.  
-Коннекторы в `app/connectors/` возвращают только OA после `filter_oa`.
-
-## Куда подключать реальные источники
-
-| Модуль | API / канал | Что сделать |
-|--------|-------------|-------------|
-| `connectors/arxiv_stub.py` | http://export.arxiv.org/api/query | Парсить Atom → Paper + PDF URL |
-| `connectors/openalex_stub.py` | https://api.openalex.org/works?filter=is_oa:true | Маппинг метаданных + `open_access.oa_url` |
-| `connectors/semantic_scholar_stub.py` | https://api.semanticscholar.org/ | Брать `openAccessPdf.url`, иначе skip |
-| `connectors/cyberleninka_stub.py` | КиберЛенинка (RU OA) | Реализовать выгрузку метаданных/текста с соблюдением ToS |
-
-После получения текста: `chunking.build_chunks_for_paper` → store / Chroma.  
-Классификация CCS: сходство title+abstract с узлами из `data/ccs_seed.json` (расширить дерево).
+`POST /ingest/arxiv?q=&limit=` загружает метаданные с arXiv API (PDF URL как `url_oa`).
 
 ## Эндпоинты
 
 - `GET /` — UI
-- `GET /health`
+- `GET /health` — в т.ч. `search_backend`
 - `GET /search?q=`
-- `GET /stats?q=`
+- `GET /stats?q=` — `periods`, `by_year`, `year_now`
 - `POST /ingest` — тело `{"paper": { ... }}`
+- `POST /ingest/arxiv?q=&limit=` — подтянуть статьи с arXiv
 - `GET /ccs`
 
-## Следующие шаги к «боевому» прототипу
+## Следующие шаги
 
-1. Подключить `sentence-transformers` + Chroma вместо Jaccard в `store.search`.
-2. Реализовать хотя бы один коннектор (arXiv) end-to-end.
-3. Заполнить таблицы эксперимента в главе 5 текста ВКР.
+1. Заполнить таблицы эксперимента в главе 5 текста ВКР.
+2. При необходимости — OpenAlex / КиберЛенинка и SQLite.

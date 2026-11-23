@@ -167,7 +167,39 @@ function escapeHtml(s) {
     .replaceAll('"', "&quot;");
 }
 
+async function ingestArxiv() {
+  const q = queryInput.value.trim();
+  if (q.length < 2) {
+    setStatus("Введите тему (минимум 2 символа) перед загрузкой с arXiv.");
+    return;
+  }
+  const btn = document.getElementById("btn-arxiv");
+  btn.disabled = true;
+  setStatus("Загрузка с arXiv…");
+  try {
+    const res = await fetch(
+      `${API}/ingest/arxiv?q=${encodeURIComponent(q)}&limit=20`,
+      { method: "POST" }
+    );
+    if (!res.ok) {
+      const detail = await res.text();
+      throw new Error(`ingest HTTP ${res.status}: ${detail}`);
+    }
+    const data = await res.json();
+    setStatus(
+      `arXiv: принято ${data.accepted} из ${data.fetched} · всего в корпусе ${data.papers_total}`
+    );
+    await runSearch();
+  } catch (err) {
+    console.error(err);
+    setStatus(`Ошибка загрузки arXiv: ${err && err.message ? err.message : err}`);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
 document.getElementById("btn-search").addEventListener("click", runSearch);
+document.getElementById("btn-arxiv").addEventListener("click", ingestArxiv);
 queryInput.addEventListener("keydown", (e) => {
   if (e.key === "Enter") runSearch();
 });
