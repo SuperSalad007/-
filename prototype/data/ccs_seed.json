@@ -1,0 +1,38 @@
+[
+  {
+    "id": "IR",
+    "name": "Information retrieval",
+    "description": "Search engines ranking semantic search document retrieval",
+    "parent_id": "IS"
+  },
+  {
+    "id": "IS",
+    "name": "Information systems",
+    "description": "Data information systems storage retrieval",
+    "parent_id": null
+  },
+  {
+    "id": "ML",
+    "name": "Machine learning",
+    "description": "Supervised unsupervised learning neural embeddings models",
+    "parent_id": "CM"
+  },
+  {
+    "id": "CM",
+    "name": "Computing methodologies",
+    "description": "AI machine learning algorithms methodologies",
+    "parent_id": null
+  },
+  {
+    "id": "NLP",
+    "name": "Natural language processing",
+    "description": "Text embeddings semantic similarity language models",
+    "parent_id": "CM"
+  },
+  {
+    "id": "SE",
+    "name": "Software and its engineering",
+    "description": "Software systems architecture engineering",
+    "parent_id": null
+  }
+]

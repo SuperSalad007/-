@@ -1,0 +1,48 @@
+\appendix
+\section{Приложения}
+
+\subsection{Фрагмент дерева ACM CCS (пример для прототипа)}
+
+% ЧЕРНОВИК: заменить на фактически загруженные узлы из prototype/data
+
+\begin{itemize}[leftmargin=*]
+  \item Information systems
+    \begin{itemize}
+      \item Information retrieval
+      \item Data management systems
+    \end{itemize}
+  \item Computing methodologies
+    \begin{itemize}
+      \item Machine learning
+      \item Artificial intelligence
+    \end{itemize}
+  \item Software and its engineering
+\end{itemize}
+
+\subsection{Пример ответа API поиска (каркас)}
+
+\begin{lstlisting}
+GET /search?q=семантический поиск публикаций
+
+{
+  "query": "семантический поиск публикаций",
+  "directions": [
+    {"ccs_id": "IR", "name": "Information retrieval", "score": 0.82}
+  ],
+  "results": [
+    {
+      "rank": 1,
+      "title": "...",
+      "year": 2023,
+      "url_oa": "https://...",
+      "relevance": "high",
+      "signal": "abstract+body"
+    }
+  ]
+}
+\end{lstlisting}
+
+\subsection{Скриншоты интерфейса}
+
+% TODO: вставить \includegraphics после запуска frontend
+На защиту прилагаются скриншоты страницы поиска с топ-10 и блоком статистики по периодам (файлы размещаются в каталоге иллюстраций при подготовке чистовика).

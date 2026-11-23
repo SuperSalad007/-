@@ -1,0 +1,80 @@
+% !TEX program = xelatex
+% Сборка: xelatex main && biber main && xelatex main && xelatex main
+\documentclass[14pt, a4paper, oneside]{extarticle}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{russian}
+\setotherlanguage{english}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Consolas}
+
+\usepackage{geometry}
+\geometry{left=3cm, right=1.5cm, top=2cm, bottom=2cm}
+
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage{indentfirst}
+\setlength{\parindent}{1.25cm}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{csquotes}
+\usepackage[style=gost-numeric, backend=biber, sorting=none, language=auto]{biblatex}
+\addbibresource{bibliography.bib}
+
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\small, breaklines=true, frame=single}
+
+\title{Разработка прототипа информационной системы для автоматизированного подбора релевантных научных источников по теме исследования}
+\author{Автор ВКР}
+\date{\today}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{1cm}
+{\large Министерство науки и высшего образования Российской Федерации}\\[0.5cm]
+{\large Наименование образовательной организации}\\[2cm]
+{\Large ВЫПУСКНАЯ КВАЛИФИКАЦИОННАЯ РАБОТА}\\[1cm]
+{\large по направлению подготовки}\\[0.3cm]
+{\large 09.03.XX -- Информатика и вычислительная техника}\\[2cm]
+{\bfseries\large Разработка прототипа информационной системы\\ для автоматизированного подбора релевантных научных источников\\ по теме исследования}\\[3cm]
+\begin{flushright}
+\begin{minipage}{0.55\textwidth}
+Студент: \underline{\hspace{5cm}}\\[0.4cm]
+Группа: \underline{\hspace{5cm}}\\[0.4cm]
+Руководитель: \underline{\hspace{4cm}}\\[0.4cm]
+\end{minipage}
+\end{flushright}
+\vfill
+Город -- \the\year
+\end{titlepage}
+
+\newpage
+\tableofcontents
+\newpage
+
+\input{chapters/00_introduction}
+\input{chapters/01_collection}
+\input{chapters/02_methods}
+\input{chapters/03_design}
+\input{chapters/04_implementation}
+\input{chapters/05_experiment}
+\input{chapters/06_conclusion}
+\input{chapters/07_appendix}
+
+\newpage
+\printbibliography[title={Список использованных источников}]
+
+\end{document}

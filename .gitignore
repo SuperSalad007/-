@@ -1,0 +1,41 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Vector store / local data
+prototype/backend/data/chroma/
+.chroma/
+*.db
+
+# Debug / IDE
+.cursor/debug-*.log
+.idea/
+.vscode/
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# LaTeX
+thesis/**/*.aux
+thesis/**/*.log
+thesis/**/*.out
+thesis/**/*.toc
+thesis/**/*.lof
+thesis/**/*.lot
+thesis/**/*.fls
+thesis/**/*.fdb_latexmk
+thesis/**/*.synctex.gz
+thesis/**/*.bbl
+thesis/**/*.blg
+thesis/**/*.bcf
+thesis/**/*.run.xml
+thesis/**/*.nav
+thesis/**/*.snm
+thesis/**/*.vrb

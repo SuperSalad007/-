@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Подбор OA-источников</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">OA Source Finder</div>
+    <p class="tagline">Прототип подбора открытых научных источников по теме исследования</p>
+  </header>
+
+  <main class="main">
+    <section class="search-panel">
+      <label for="query">Тема диплома или исследовательский запрос</label>
+      <div class="row">
+        <input id="query" type="search" placeholder="Например: семантический поиск научных публикаций" />
+        <button id="btn-search" type="button">Найти</button>
+      </div>
+      <p id="status" class="status" aria-live="polite"></p>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Близкие направления (ACM CCS)</h2>
+        <ul id="directions" class="list"></ul>
+      </article>
+      <article class="card">
+        <h2>Динамика публикаций по годам</h2>
+        <p class="chart-hint">Ось X — год выпуска, ось Y — число близких OA-работ. Горизонт заканчивается текущим годом.</p>
+        <div class="period-toolbar" role="group" aria-label="Горизонт статистики">
+          <button type="button" class="period-btn" data-years="3">3 года</button>
+          <button type="button" class="period-btn" data-years="5">5 лет</button>
+          <button type="button" class="period-btn" data-years="10">10 лет</button>
+          <button type="button" class="period-btn is-active" data-years="15">15 лет</button>
+        </div>
+        <p id="stats-total" class="stats-total"></p>
+        <div id="stats-chart" class="stats-chart" role="img" aria-label="Гистограмма числа публикаций по годам"></div>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>Топ-10 релевантных источников</h2>
+      <table class="table" id="results-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Год</th>
+            <th>Название</th>
+            <th>Релевантность</th>
+            <th>Сигнал</th>
+            <th>Источник</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Каркас ВКР · только Open Access · UI и API: http://127.0.0.1:8080/
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
