@@ -13,5 +13,6 @@ https://cursor.com/codebase/gizzatkulova-d-n/oa-source-finder
 
 См. также:
 
+- архитектура и UML-диаграммы — [`docs/architecture.md`](docs/architecture.md)
 - сборка и стиль текста — [`thesis/README.md`](thesis/README.md)
 - запуск прототипа — [`prototype/README.md`](prototype/README.md)

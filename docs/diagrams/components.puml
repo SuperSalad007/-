@@ -1,0 +1,107 @@
+@startuml OA_Source_Finder_Components
+skinparam componentStyle uml2
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam packageStyle rectangle
+left to right direction
+
+title Диаграмма компонентов ИС подбора OA-источников
+
+package "Клиент" {
+  [WebClient] as WebClient <<component>>
+  note right of WebClient
+    UI: поиск, ACM CCS,
+    топ-10, статистика
+  end note
+}
+
+package "Сервер приложения (FastAPI)" {
+  [ApiGateway] as ApiGateway <<component>>
+  [IngestService] as Ingest <<component>>
+  [SearchService] as Search <<component>>
+  [StatsService] as Stats <<component>>
+  [ChunkingService] as Chunking <<component>>
+  [EmbeddingService] as Embedding <<component>>
+  [CcsMatcher] as CcsMatcher <<component>>
+  [OAConnectors] as Connectors <<component>>
+  [MetadataStore] as Meta <<component>>
+  [VectorIndex] as Vectors <<component>>
+}
+
+' --- Provided / required (ball-and-socket) ---
+interface "ISearchAPI" as ISearchAPI
+interface "IStatsAPI" as IStatsAPI
+interface "IIngestAPI" as IIngestAPI
+
+interface "IIngest" as IIngest
+interface "ISearch" as ISearch
+interface "IStats" as IStats
+interface "IOASource" as IOASource
+interface "IChunking" as IChunking
+interface "IEmbedding" as IEmbedding
+interface "ICcsMatch" as ICcsMatch
+interface "IMetadata" as IMetadata
+interface "IVectorWrite" as IVectorWrite
+interface "IVectorQuery" as IVectorQuery
+
+' Client requires HTTP API
+WebClient ..> ISearchAPI : «use»
+WebClient ..> IStatsAPI : «use»
+WebClient ..> IIngestAPI : «use»
+
+ApiGateway -up- ISearchAPI
+ApiGateway -up- IStatsAPI
+ApiGateway -up- IIngestAPI
+
+' Gateway uses internal services
+ApiGateway ..> IIngest : «use»
+ApiGateway ..> ISearch : «use»
+ApiGateway ..> IStats : «use»
+
+Ingest -up- IIngest
+Search -up- ISearch
+Stats -up- IStats
+
+' Ingest dependencies
+Ingest ..> IOASource : «use»
+Ingest ..> IChunking : «use»
+Ingest ..> IEmbedding : «use»
+Ingest ..> IMetadata : «use»
+Ingest ..> IVectorWrite : «use»
+
+Connectors -up- IOASource
+Chunking -up- IChunking
+Embedding -up- IEmbedding
+Meta -up- IMetadata
+Vectors -up- IVectorWrite
+Vectors -up- IVectorQuery
+
+' Search dependencies
+Search ..> IEmbedding : «use»
+Search ..> ICcsMatch : «use»
+Search ..> IMetadata : «use»
+Search ..> IVectorQuery : «use»
+
+CcsMatcher -up- ICcsMatch
+
+' Stats dependencies
+Stats ..> ISearch : «use»
+Stats ..> IMetadata : «use»
+
+note bottom of Connectors
+  arXiv, OpenAlex,
+  Semantic Scholar,
+  КиберЛенинка
+end note
+
+note bottom of Vectors
+  Chroma: индекс CCS
+  + индекс чанков
+end note
+
+note bottom of Meta
+  SQLite: Paper,
+  Chunk, CCSNode
+end note
+
+@enduml

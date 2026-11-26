@@ -1,0 +1,62 @@
+@startuml OA_Source_Finder_Deployment
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam node {
+  BackgroundColor #FEFEFE
+  BorderColor #333333
+}
+skinparam database {
+  BackgroundColor #FEFEFE
+  BorderColor #333333
+}
+
+title Диаграмма развёртывания прототипа ИС (specification level)
+
+node "ClientPC" <<device>> as ClientPC {
+  node "WebBrowser" <<executionEnvironment>> as Browser {
+    artifact "frontend\n(статическая сборка)" as FrontendArt
+  }
+}
+
+node "ApplicationServer" <<device>> as AppServer {
+  node "Uvicorn\n(Python runtime)" <<executionEnvironment>> as Uvicorn {
+    artifact "app\n(FastAPI package)" as AppArt
+    artifact "frontend\n(раздача /)" as FrontendServe
+  }
+  artifact "corpus.sqlite" as SqliteArt
+  artifact "chroma/\n(persistent index)" as ChromaArt
+  artifact "minilm-cache/\n(Sentence-Transformers)" as ModelArt
+}
+
+node "ExternalOAProviders" <<device>> as ExtOA {
+  artifact "arXiv API" as Arxiv
+  artifact "OpenAlex API" as OpenAlex
+  artifact "Semantic Scholar API" as S2
+  artifact "КиберЛенинка API" as CL
+}
+
+ClientPC -[#0000AA]- AppServer : «communication path»\nHTTP :8080
+AppServer -[#0000AA]- ExtOA : «communication path»\nHTTPS
+
+note right of AppArt
+  manifests:
+  ApiGateway, IngestService,
+  SearchService, StatsService,
+  Chunking, Embedding,
+  CcsMatcher, OAConnectors,
+  MetadataStore, VectorIndex
+end note
+
+note right of FrontendArt
+  manifests: WebClient
+end note
+
+note bottom of SqliteArt
+  метаданные Paper / Chunk / CCSNode
+end note
+
+note bottom of ChromaArt
+  векторы узлов CCS и чанков
+end note
+
+@enduml
