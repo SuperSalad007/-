@@ -2,7 +2,9 @@ const API = localStorage.getItem("apiBase") || window.location.origin;
 
 const queryInput = document.getElementById("query");
 const statusEl = document.getElementById("status");
+const crawlEl = document.getElementById("crawl-status");
 const directionsEl = document.getElementById("directions");
+const relatedEl = document.getElementById("related-topics");
 const resultsBody = document.querySelector("#results-table tbody");
 const statsChart = document.getElementById("stats-chart");
 const statsTotal = document.getElementById("stats-total");
@@ -109,6 +111,7 @@ async function runSearch() {
   }
   setStatus("Поиск…");
   directionsEl.innerHTML = "";
+  if (relatedEl) relatedEl.innerHTML = "";
   resultsBody.innerHTML = "";
   statsChart.innerHTML = "";
   statsTotal.textContent = "";
@@ -133,11 +136,28 @@ async function runSearch() {
       });
     }
 
+    if (relatedEl) {
+      const related = search.related_topics || [];
+      if (!related.length) {
+        relatedEl.innerHTML = "<li>Смежные темы появятся после наполнения корпуса</li>";
+      } else {
+        related.forEach((t) => {
+          const li = document.createElement("li");
+          if (t.example_url && t.example_title) {
+            li.innerHTML = `${escapeHtml(t.name)} — <a href="${t.example_url}" target="_blank" rel="noopener noreferrer">${escapeHtml(t.example_title)}</a>`;
+          } else {
+            li.textContent = `${t.name}${t.reason ? ` (${t.reason})` : ""}`;
+          }
+          relatedEl.appendChild(li);
+        });
+      }
+    }
+
     lastStats = stats;
     applyStatsView();
 
     if (!search.results.length) {
-      resultsBody.innerHTML = `<tr><td colspan="6">Ничего не найдено в демо-корпусе</td></tr>`;
+      resultsBody.innerHTML = `<tr><td colspan="6">Ничего не найдено — уточните запрос или дождитесь фоновой загрузки</td></tr>`;
     } else {
       search.results.forEach((r) => {
         const tr = document.createElement("tr");
@@ -167,39 +187,76 @@ function escapeHtml(s) {
     .replaceAll('"', "&quot;");
 }
 
-async function ingestArxiv() {
-  const q = queryInput.value.trim();
-  if (q.length < 2) {
-    setStatus("Введите тему (минимум 2 символа) перед загрузкой с arXiv.");
-    return;
-  }
-  const btn = document.getElementById("btn-arxiv");
-  btn.disabled = true;
-  setStatus("Загрузка с arXiv…");
+function selectedSources() {
+  return Array.from(document.querySelectorAll('input[name="src"]:checked')).map((el) => el.value);
+}
+
+const phaseLabel = {
+  running: "идёт",
+  waiting: "ожидание",
+  closed: "год закрыт",
+};
+
+let hydratingSources = false;
+let sourcesSynced = false;
+
+function renderCrawl(data) {
+  if (!crawlEl || !data) return;
+  const phase = phaseLabel[data.phase] || data.phase;
+  const lines = (data.by_source || []).map((row) => {
+    const total = row.total == null ? "" : ` · в выдаче ${row.total}`;
+    const note = row.note ? ` · ${row.note}` : "";
+    const error = row.error ? ` · ${row.error}` : "";
+    return `${row.label}: новых ${row.new}, пропущено ${row.skipped}${total}${note}${error}`;
+  });
+  crawlEl.innerHTML = `<strong>Загрузка: ${data.year}</strong> <span>· ${escapeHtml(phase)}</span>${
+    lines.length ? `<br><span>${lines.map(escapeHtml).join("<br>")}</span>` : ""
+  }`;
+}
+
+async function refreshCrawl() {
   try {
-    const res = await fetch(
-      `${API}/ingest/arxiv?q=${encodeURIComponent(q)}&limit=20`,
-      { method: "POST" }
-    );
-    if (!res.ok) {
-      const detail = await res.text();
-      throw new Error(`ingest HTTP ${res.status}: ${detail}`);
-    }
+    const res = await fetch(`${API}/crawl/status`);
+    if (!res.ok) return;
     const data = await res.json();
-    setStatus(
-      `arXiv: принято ${data.accepted} из ${data.fetched} · всего в корпусе ${data.papers_total}`
-    );
-    await runSearch();
+    if (!sourcesSynced) {
+      hydratingSources = true;
+      const selected = new Set(data.sources || []);
+      document.querySelectorAll('input[name="src"]').forEach((el) => {
+        el.checked = selected.has(el.value);
+      });
+      hydratingSources = false;
+      sourcesSynced = true;
+    }
+    renderCrawl(data);
+  } catch (_) {
+    hydratingSources = false;
+  }
+}
+
+async function saveSources() {
+  if (hydratingSources) return;
+  const sources = selectedSources();
+  try {
+    const res = await fetch(`${API}/crawl/sources`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sources }),
+    });
+    if (!res.ok) {
+      setStatus("Не удалось сохранить площадки.");
+      return;
+    }
+    await refreshCrawl();
   } catch (err) {
     console.error(err);
-    setStatus(`Ошибка загрузки arXiv: ${err && err.message ? err.message : err}`);
-  } finally {
-    btn.disabled = false;
   }
 }
 
 document.getElementById("btn-search").addEventListener("click", runSearch);
-document.getElementById("btn-arxiv").addEventListener("click", ingestArxiv);
+document.querySelectorAll('input[name="src"]').forEach((el) => {
+  el.addEventListener("change", saveSources);
+});
 queryInput.addEventListener("keydown", (e) => {
   if (e.key === "Enter") runSearch();
 });
@@ -209,3 +266,5 @@ document.querySelectorAll(".period-btn").forEach((btn) => {
 });
 
 queryInput.value = "семантический поиск научных публикаций";
+refreshCrawl();
+setInterval(refreshCrawl, 4000);

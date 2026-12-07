@@ -1,0 +1,35 @@
+Приёмочный прогон прототипа OA Source Finder
+Дата: 2026-11-26
+
+[x] health ok, chroma
+    baseline: papers=28, with_fulltext=25, ccs_nodes=8, search_backend=chroma
+    после перезапуска (с восстановлением SQLite): papers=28, ft=25, chroma
+
+[x] arXiv ingest + fulltext
+    ingest semantic retrieval limit=3: accepted=3, with_fulltext=3
+
+[x] КиберЛенинка ingest
+    accepted=3, with_fulltext=3 (дубликаты уже в корпусе — ок)
+
+[x] сигнал abstract+body / body
+    EN search: abstract+body=7, body=1, abstract=2 (из 10)
+    top signal после рестарта: abstract+body
+
+[x] CCS направления
+    Information retrieval 0.78 | NLP 0.56 | Information systems 0.51
+
+[x] гистограмма / горизонты
+    periods 3:5, 5:5, 10:7, 15:13; by_year ненулевых лет=8; sum15=13
+
+[x] переживает перезапуск
+    SQLite сохранил 28 papers / 25 fulltext
+    (Chroma после kill потребовал reset HNSW — добавлена авто-починка в embeddings.py)
+
+[x] ссылки OA открываются
+    arXiv PDF HEAD → 200
+    (короткий запрос q=a → HTTP 422)
+    multi ingest arxiv+s2 → ok, не валит весь запрос
+    RU search: cyberleninka в топ-10 = 5
+
+Вердикт: ПРОТОТИП РАБОТОСПОСОБЕН для демонстрации.
+Далее (гл. 5): разметить 10–20 запросов, Precision@10 / nDCG@10, замер времени vs Scholar/eLIBRARY.

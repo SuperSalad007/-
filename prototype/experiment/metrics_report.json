@@ -1,0 +1,164 @@
+{
+  "corpus_papers": 503,
+  "corpus_fulltext": 497,
+  "gold_note": "auto bootstrap from dense top-5 — заменить экспертной разметкой перед финалом ВКР",
+  "macro": {
+    "dense_precision_at_10": 0.5,
+    "dense_ndcg_at_10": 1.0,
+    "bm25_precision_at_10": 0.1467,
+    "bm25_ndcg_at_10": 0.6164,
+    "dense_mean_latency_s": 0.068
+  },
+  "per_query": [
+    {
+      "id": "q01",
+      "query": "semantic search of scientific publications",
+      "n_relevant": 5,
+      "dense_p10": 0.5,
+      "dense_ndcg10": 1.0,
+      "bm25_p10": 0.1,
+      "bm25_ndcg10": 0.5,
+      "dense_latency_s": 0.075
+    },
+    {
+      "id": "q02",
+      "query": "dense retrieval for academic papers",
+      "n_relevant": 5,
+      "dense_p10": 0.5,
+      "dense_ndcg10": 1.0,
+      "bm25_p10": 0.1,
+      "bm25_ndcg10": 0.3562,
+      "dense_latency_s": 0.125
+    },
+    {
+      "id": "q03",
+      "query": "neural information retrieval embeddings",
+      "n_relevant": 5,
+      "dense_p10": 0.5,
+      "dense_ndcg10": 1.0,
+      "bm25_p10": 0.1,
+      "bm25_ndcg10": 1.0,
+      "dense_latency_s": 0.087
+    },
+    {
+      "id": "q04",
+      "query": "vector search over scholarly literature",
+      "n_relevant": 5,
+      "dense_p10": 0.5,
+      "dense_ndcg10": 1.0,
+      "bm25_p10": 0.1,
+      "bm25_ndcg10": 0.3155,
+      "dense_latency_s": 0.06
+    },
+    {
+      "id": "q05",
+      "query": "open access literature recommendation",
+      "n_relevant": 5,
+      "dense_p10": 0.5,
+      "dense_ndcg10": 1.0,
+      "bm25_p10": 0.1,
+      "bm25_ndcg10": 1.0,
+      "dense_latency_s": 0.07
+    },
+    {
+      "id": "q06",
+      "query": "cross lingual scientific document retrieval",
+      "n_relevant": 5,
+      "dense_p10": 0.5,
+      "dense_ndcg10": 1.0,
+      "bm25_p10": 0.2,
+      "bm25_ndcg10": 0.9197,
+      "dense_latency_s": 0.063
+    },
+    {
+      "id": "q07",
+      "query": "passage retrieval for research articles",
+      "n_relevant": 5,
+      "dense_p10": 0.5,
+      "dense_ndcg10": 1.0,
+      "bm25_p10": 0.2,
+      "bm25_ndcg10": 0.4144,
+      "dense_latency_s": 0.055
+    },
+    {
+      "id": "q08",
+      "query": "multilingual dense retrieval",
+      "n_relevant": 5,
+      "dense_p10": 0.5,
+      "dense_ndcg10": 1.0,
+      "bm25_p10": 0.4,
+      "bm25_ndcg10": 0.9052,
+      "dense_latency_s": 0.053
+    },
+    {
+      "id": "q09",
+      "query": "семантический поиск научных публикаций",
+      "n_relevant": 5,
+      "dense_p10": 0.5,
+      "dense_ndcg10": 1.0,
+      "bm25_p10": 0.2,
+      "bm25_ndcg10": 0.8316,
+      "dense_latency_s": 0.061
+    },
+    {
+      "id": "q10",
+      "query": "информационный поиск по открытым статьям",
+      "n_relevant": 5,
+      "dense_p10": 0.5,
+      "dense_ndcg10": 1.0,
+      "bm25_p10": 0.2,
+      "bm25_ndcg10": 0.6509,
+      "dense_latency_s": 0.064
+    },
+    {
+      "id": "q11",
+      "query": "векторный поиск научной литературы",
+      "n_relevant": 5,
+      "dense_p10": 0.5,
+      "dense_ndcg10": 1.0,
+      "bm25_p10": 0.3,
+      "bm25_ndcg10": 0.9218,
+      "dense_latency_s": 0.063
+    },
+    {
+      "id": "q12",
+      "query": "эмбеддинги документов для поиска статей",
+      "n_relevant": 5,
+      "dense_p10": 0.5,
+      "dense_ndcg10": 1.0,
+      "bm25_p10": 0.0,
+      "bm25_ndcg10": 0.0,
+      "dense_latency_s": 0.058
+    },
+    {
+      "id": "q13",
+      "query": "подбор OA источников по теме исследования",
+      "n_relevant": 5,
+      "dense_p10": 0.5,
+      "dense_ndcg10": 1.0,
+      "bm25_p10": 0.0,
+      "bm25_ndcg10": 0.0,
+      "dense_latency_s": 0.059
+    },
+    {
+      "id": "q14",
+      "query": "ACM CCS based scientific paper classification",
+      "n_relevant": 5,
+      "dense_p10": 0.5,
+      "dense_ndcg10": 1.0,
+      "bm25_p10": 0.1,
+      "bm25_ndcg10": 1.0,
+      "dense_latency_s": 0.055
+    },
+    {
+      "id": "q15",
+      "query": "hybrid BM25 and dense retrieval for papers",
+      "n_relevant": 5,
+      "dense_p10": 0.5,
+      "dense_ndcg10": 1.0,
+      "bm25_p10": 0.1,
+      "bm25_ndcg10": 0.4307,
+      "dense_latency_s": 0.079
+    }
+  ]
+}

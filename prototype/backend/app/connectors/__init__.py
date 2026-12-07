@@ -1,4 +1,4 @@
-"""Коннекторы источников OA (arXiv — рабочий; остальные — заглушки)."""
+"""Коннекторы источников OA: arXiv, OpenAlex, Semantic Scholar, КиберЛенинка."""
 
 from .base import OAConnector
 from .arxiv_stub import ArxivConnector

@@ -18,8 +18,14 @@
       <div class="row">
         <input id="query" type="search" placeholder="Например: семантический поиск научных публикаций" />
         <button id="btn-search" type="button">Найти</button>
-        <button id="btn-arxiv" type="button" class="btn-secondary">Загрузить с arXiv</button>
       </div>
+      <div class="sources-row" role="group" aria-label="Источники OA">
+        <label><input type="checkbox" name="src" value="arxiv" checked /> arXiv</label>
+        <label><input type="checkbox" name="src" value="openalex" checked /> OpenAlex</label>
+        <label><input type="checkbox" name="src" value="s2" /> Semantic Scholar</label>
+        <label><input type="checkbox" name="src" value="cyberleninka" /> КиберЛенинка</label>
+      </div>
+      <p id="crawl-status" class="crawl-status" aria-live="polite">Загрузка: …</p>
       <p id="status" class="status" aria-live="polite"></p>
     </section>
 
@@ -27,6 +33,9 @@
       <article class="card">
         <h2>Близкие направления (ACM CCS)</h2>
         <ul id="directions" class="list"></ul>
+        <h3 class="subhead">Смежные темы для чтения</h3>
+        <p class="chart-hint">Соседние рубрики CCS и пример статьи из корпуса — ориентиры «что ещё посмотреть».</p>
+        <ul id="related-topics" class="list"></ul>
       </article>
       <article class="card">
         <h2>Динамика публикаций по годам</h2>
@@ -57,6 +66,10 @@
         </thead>
         <tbody></tbody>
       </table>
+      <p class="chart-hint signal-hint">
+        «Сигнал» показывает, <em>где</em> нашлось совпадение с запросом: только в аннотации, только в полном тексте
+        или в обоих. Это не оценка «хорошо/плохо» — топ строится по колонке релевантности (score).
+      </p>
     </section>
   </main>
 

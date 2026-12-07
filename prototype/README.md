@@ -1,79 +1,51 @@
-# Каркас прототипа ИС подбора OA-источников
+# Прототип ИС подбора OA-источников
 
-Клиент: строка запроса → близкие ACM CCS → топ-10 статей со ссылками OA → гистограмма по годам (горизонт 3 / 5 / 10 / 15).  
-Сервер: ingest с фильтром OA, чанкинг abstract+fulltext, поиск по чанкам через **sentence-transformers + Chroma** (fallback — Jaccard).  
-Фронт отдаётся **тем же** FastAPI — второй сервер на порту 5500 не нужен.
+Запрос → направления ACM CCS → топ-10 OA-статей (сигнал аннотация/полный текст) → гистограмма по годам (3/5/10/15).  
+Корпус наполняется **реальными источниками** (arXiv, OpenAlex, Semantic Scholar, КиберЛенинка): metadata → PDF/HTML → чанки → эмбеддинги (Chroma) → метки CCS.  
+Метаданные статей сохраняются в **SQLite**; векторы — в Chroma. Seed-статьи при старте **не** подгружаются (только дерево CCS).
 
-## Структура
-
-```
-prototype/
-  backend/app/          FastAPI, модели, store, embeddings, chunking, connectors/*
-  backend/data/chroma/  локальный индекс Chroma (в .gitignore)
-  data/                 ccs_seed.json, papers_seed.json (демо-корпус)
-  frontend/             одна страница поиска (раздаётся с / )
-  README.md
-```
-
-## Быстрый старт (один терминал)
-
-Порт **8080** (на многих ПК Windows порт 8000 даёт `WinError 10013`).
+## Быстрый старт
 
 ```powershell
 cd prototype\backend
-py -3 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8080
 ```
 
-Первый запуск скачает модель `paraphrase-multilingual-MiniLM-L12-v2` (нужен интернет). Пока модель не готова, `/search` работает Jaccard-fallback; в `/health` поле `search_backend`: `chroma` или `jaccard`.
+UI: http://127.0.0.1:8080/  
+Первый запуск скачает модель MiniLM. Загрузка PDF с arXiv занимает время (rate-limit ~1 с между файлами).
 
-Откройте в браузере:
+## Как пользоваться
 
-- UI: http://127.0.0.1:8080/
-- health: http://127.0.0.1:8080/health
-- docs: http://127.0.0.1:8080/docs
+1. Введите тему.
+2. Отметьте источники и нажмите **«Загрузить источники»** (тянет статьи + fulltext).
+3. **«Найти»** — семантический поиск по корпусу.
 
-Демо-запрос на странице: «семантический поиск научных публикаций». Кнопка **«Загрузить с arXiv»** тянет до 20 OA-препринтов в корпус.
+`/health`: `papers`, `chunks`, `with_fulltext`, `search_backend` (`chroma` / `jaccard`).
 
-API по умолчанию берётся из `window.location.origin`. При необходимости:  
-`localStorage.setItem('apiBase', 'http://127.0.0.1:8080')`.
+## API
 
-### Если снова WinError 10013
+- `GET /search?q=`
+- `GET /stats?q=`
+- `POST /ingest/arxiv|openalex|semantic-scholar|cyberleninka`
+- `POST /ingest/from-sources?sources=arxiv,openalex&limit=5&fetch_pdf=true`
+- `POST /ingest` — ручная подача `Paper` JSON
+
+## Пакетный корпус (гл. 5)
 
 ```powershell
-uvicorn app.main:app --reload --host 127.0.0.1 --port 8765
+.\.venv\Scripts\python.exe scripts\batch_ingest.py --query "semantic retrieval" --sources arxiv,openalex --limit 15
 ```
 
-## Почему такой стек (кратко)
+## Структура
 
-| Выбрано | Почему не альтернатива |
-|---------|-------------------------|
-| Python + FastAPI | Быстрый прототип NLP/API; Flask беднее контрактами, Django тяжелее |
-| SQLite позже / сейчас memory+JSON seed | Для каркаса достаточно; связи Paper–Chunk–CCS сохраняются в моделях |
-| Chroma + multilingual MiniLM | Заявленный семантический поиск RU/EN; Jaccard остаётся fallback |
-| Только OA (`is_oa` + `url_oa`) | Иначе нет легального full text для уровня 2 |
-| Порт 8080 | 8000 часто блокируется Windows (10013) |
+```
+prototype/
+  backend/app/     FastAPI, store, embeddings, pdf_extract, connectors, persistence
+  backend/data/    chroma/, pdfs/, store.sqlite3 (gitignore)
+  data/            ccs_seed.json, papers_seed.json (fixture, LOAD_SEED_PAPERS=1)
+  frontend/        UI
+```
 
-Подробные таблицы обоснования — в `thesis/chapters/04_implementation.tex`.
-
-## OA-фильтр
-
-`POST /ingest` отклоняет записи без `is_oa=true` или без `url_oa`.  
-`POST /ingest/arxiv?q=&limit=` загружает метаданные с arXiv API (PDF URL как `url_oa`).
-
-## Эндпоинты
-
-- `GET /` — UI
-- `GET /health` — в т.ч. `search_backend`
-- `GET /search?q=`
-- `GET /stats?q=` — `periods`, `by_year`, `year_now`
-- `POST /ingest` — тело `{"paper": { ... }}`
-- `POST /ingest/arxiv?q=&limit=` — подтянуть статьи с arXiv
-- `GET /ccs`
-
-## Следующие шаги
-
-1. Заполнить таблицы эксперимента в главе 5 текста ВКР.
-2. При необходимости — OpenAlex / КиберЛенинка и SQLite.
+Для подгрузки старого демо-корпуса: `$env:LOAD_SEED_PAPERS=1` перед запуском uvicorn.

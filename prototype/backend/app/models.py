@@ -55,6 +55,14 @@ class DirectionHit(BaseModel):
     score: float
 
 
+class RelatedTopic(BaseModel):
+    ccs_id: str
+    name: str
+    reason: str = ""
+    example_title: str = ""
+    example_url: str = ""
+
+
 class SearchResultItem(BaseModel):
     rank: int
     paper_id: str
@@ -71,6 +79,7 @@ class SearchResultItem(BaseModel):
 class SearchResponse(BaseModel):
     query: str
     directions: list[DirectionHit]
+    related_topics: list[RelatedTopic] = Field(default_factory=list)
     results: list[SearchResultItem]
 
 

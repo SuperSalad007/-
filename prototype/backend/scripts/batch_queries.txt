@@ -1,0 +1,25 @@
+# One query per line. Lines starting with # are ignored.
+semantic search
+dense retrieval
+neural information retrieval
+document embeddings
+vector search scientific literature
+semantic scholarly search
+information retrieval embeddings
+open access literature search
+scientific paper recommendation
+cross lingual information retrieval
+семантический поиск
+информационный поиск
+векторный поиск публикаций
+семантический поиск научных статей
+эмбеддинги документов поиск
+passage retrieval
+learned sparse retrieval
+multilingual dense retrieval
+scientific document ranking
+literature review automation
+academic search engine
+препринты семантический поиск
+поиск по аннотациям статей
+классификация научных текстов

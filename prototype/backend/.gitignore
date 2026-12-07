@@ -4,4 +4,6 @@ __pycache__/
 .pytest_cache/
 .chroma/
 data/chroma/
+data/pdfs/
 *.db
+data/store.sqlite3

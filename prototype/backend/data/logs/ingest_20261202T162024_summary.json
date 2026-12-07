@@ -1,0 +1,361 @@
+{
+  "session": "20261202T162024",
+  "papers": 503,
+  "with_fulltext": 497,
+  "fulltext_pct": 98.8,
+  "chunks": 6692,
+  "csv": "C:\\Users\\diana\\OneDrive\\Desktop\\Диплом\\prototype\\backend\\data\\logs\\ingest_20261202T162024.csv",
+  "steps": [
+    {
+      "query": "semantic search",
+      "source": "arxiv",
+      "fetched": 18,
+      "accepted": 18,
+      "with_fulltext": 17,
+      "papers_before": 28,
+      "papers_after": 44
+    },
+    {
+      "query": "semantic search",
+      "source": "cyberleninka",
+      "fetched": 18,
+      "accepted": 18,
+      "with_fulltext": 18,
+      "papers_before": 44,
+      "papers_after": 59
+    },
+    {
+      "query": "dense retrieval",
+      "source": "arxiv",
+      "fetched": 18,
+      "accepted": 18,
+      "with_fulltext": 17,
+      "papers_before": 59,
+      "papers_after": 74
+    },
+    {
+      "query": "dense retrieval",
+      "source": "cyberleninka",
+      "fetched": 18,
+      "accepted": 18,
+      "with_fulltext": 18,
+      "papers_before": 74,
+      "papers_after": 92
+    },
+    {
+      "query": "neural information retrieval",
+      "source": "arxiv",
+      "fetched": 18,
+      "accepted": 18,
+      "with_fulltext": 18,
+      "papers_before": 92,
+      "papers_after": 104
+    },
+    {
+      "query": "neural information retrieval",
+      "source": "cyberleninka",
+      "fetched": 18,
+      "accepted": 18,
+      "with_fulltext": 18,
+      "papers_before": 104,
+      "papers_after": 121
+    },
+    {
+      "query": "document embeddings",
+      "source": "arxiv",
+      "fetched": 18,
+      "accepted": 18,
+      "with_fulltext": 18,
+      "papers_before": 121,
+      "papers_after": 139
+    },
+    {
+      "query": "document embeddings",
+      "source": "cyberleninka",
+      "fetched": 18,
+      "accepted": 18,
+      "with_fulltext": 18,
+      "papers_before": 139,
+      "papers_after": 153
+    },
+    {
+      "query": "vector search scientific literature",
+      "source": "arxiv",
+      "fetched": 18,
+      "accepted": 18,
+      "with_fulltext": 18,
+      "papers_before": 153,
+      "papers_after": 170
+    },
+    {
+      "query": "vector search scientific literature",
+      "source": "cyberleninka",
+      "fetched": 18,
+      "accepted": 18,
+      "with_fulltext": 18,
+      "papers_before": 170,
+      "papers_after": 187
+    },
+    {
+      "query": "semantic scholarly search",
+      "source": "arxiv",
+      "fetched": 18,
+      "accepted": 18,
+      "with_fulltext": 18,
+      "papers_before": 187,
+      "papers_after": 195
+    },
+    {
+      "query": "semantic scholarly search",
+      "source": "cyberleninka",
+      "fetched": 18,
+      "accepted": 18,
+      "with_fulltext": 18,
+      "papers_before": 195,
+      "papers_after": 213
+    },
+    {
+      "query": "information retrieval embeddings",
+      "source": "arxiv",
+      "fetched": 18,
+      "accepted": 18,
+      "with_fulltext": 18,
+      "papers_before": 213,
+      "papers_after": 218
+    },
+    {
+      "query": "information retrieval embeddings",
+      "source": "cyberleninka",
+      "fetched": 18,
+      "accepted": 18,
+      "with_fulltext": 18,
+      "papers_before": 218,
+      "papers_after": 225
+    },
+    {
+      "query": "open access literature search",
+      "source": "arxiv",
+      "fetched": 18,
+      "accepted": 18,
+      "with_fulltext": 18,
+      "papers_before": 225,
+      "papers_after": 240
+    },
+    {
+      "query": "open access literature search",
+      "source": "cyberleninka",
+      "fetched": 18,
+      "accepted": 18,
+      "with_fulltext": 18,
+      "papers_before": 240,
+      "papers_after": 258
+    },
+    {
+      "query": "scientific paper recommendation",
+      "source": "arxiv",
+      "fetched": 18,
+      "accepted": 18,
+      "with_fulltext": 17,
+      "papers_before": 258,
+      "papers_after": 274
+    },
+    {
+      "query": "scientific paper recommendation",
+      "source": "cyberleninka",
+      "fetched": 18,
+      "accepted": 18,
+      "with_fulltext": 18,
+      "papers_before": 274,
+      "papers_after": 291
+    },
+    {
+      "query": "cross lingual information retrieval",
+      "source": "arxiv",
+      "fetched": 18,
+      "accepted": 18,
+      "with_fulltext": 18,
+      "papers_before": 291,
+      "papers_after": 294
+    },
+    {
+      "query": "cross lingual information retrieval",
+      "source": "cyberleninka",
+      "fetched": 18,
+      "accepted": 18,
+      "with_fulltext": 18,
+      "papers_before": 294,
+      "papers_after": 309
+    },
+    {
+      "query": "семантический поиск",
+      "source": "arxiv",
+      "fetched": 0,
+      "accepted": 0,
+      "with_fulltext": 0,
+      "papers_before": 309,
+      "papers_after": 309
+    },
+    {
+      "query": "семантический поиск",
+      "source": "cyberleninka",
+      "fetched": 18,
+      "accepted": 18,
+      "with_fulltext": 18,
+      "papers_before": 309,
+      "papers_after": 322
+    },
+    {
+      "query": "информационный поиск",
+      "source": "arxiv",
+      "fetched": 0,
+      "accepted": 0,
+      "with_fulltext": 0,
+      "papers_before": 322,
+      "papers_after": 322
+    },
+    {
+      "query": "информационный поиск",
+      "source": "cyberleninka",
+      "fetched": 18,
+      "accepted": 18,
+      "with_fulltext": 18,
+      "papers_before": 322,
+      "papers_after": 340
+    },
+    {
+      "query": "векторный поиск публикаций",
+      "source": "cyberleninka",
+      "fetched": 18,
+      "accepted": 18,
+      "with_fulltext": 18,
+      "papers_before": 340,
+      "papers_after": 358
+    },
+    {
+      "query": "семантический поиск научных статей",
+      "source": "arxiv",
+      "fetched": 0,
+      "accepted": 0,
+      "with_fulltext": 0,
+      "papers_before": 358,
+      "papers_after": 358
+    },
+    {
+      "query": "семантический поиск научных статей",
+      "source": "cyberleninka",
+      "fetched": 18,
+      "accepted": 18,
+      "with_fulltext": 18,
+      "papers_before": 358,
+      "papers_after": 374
+    },
+    {
+      "query": "эмбеддинги документов поиск",
+      "source": "arxiv",
+      "fetched": 5,
+      "accepted": 5,
+      "with_fulltext": 5,
+      "papers_before": 374,
+      "papers_after": 379
+    },
+    {
+      "query": "эмбеддинги документов поиск",
+      "source": "cyberleninka",
+      "fetched": 18,
+      "accepted": 18,
+      "with_fulltext": 18,
+      "papers_before": 379,
+      "papers_after": 392
+    },
+    {
+      "query": "passage retrieval",
+      "source": "arxiv",
+      "fetched": 18,
+      "accepted": 18,
+      "with_fulltext": 18,
+      "papers_before": 392,
+      "papers_after": 401
+    },
+    {
+      "query": "passage retrieval",
+      "source": "cyberleninka",
+      "fetched": 18,
+      "accepted": 18,
+      "with_fulltext": 18,
+      "papers_before": 401,
+      "papers_after": 409
+    },
+    {
+      "query": "learned sparse retrieval",
+      "source": "arxiv",
+      "fetched": 18,
+      "accepted": 18,
+      "with_fulltext": 18,
+      "papers_before": 409,
+      "papers_after": 417
+    },
+    {
+      "query": "learned sparse retrieval",
+      "source": "cyberleninka",
+      "fetched": 18,
+      "accepted": 18,
+      "with_fulltext": 18,
+      "papers_before": 417,
+      "papers_after": 430
+    },
+    {
+      "query": "multilingual dense retrieval",
+      "source": "arxiv",
+      "fetched": 18,
+      "accepted": 18,
+      "with_fulltext": 17,
+      "papers_before": 430,
+      "papers_after": 442
+    },
+    {
+      "query": "multilingual dense retrieval",
+      "source": "cyberleninka",
+      "fetched": 18,
+      "accepted": 18,
+      "with_fulltext": 18,
+      "papers_before": 442,
+      "papers_after": 446
+    },
+    {
+      "query": "scientific document ranking",
+      "source": "arxiv",
+      "fetched": 18,
+      "accepted": 18,
+      "with_fulltext": 18,
+      "papers_before": 446,
+      "papers_after": 453
+    },
+    {
+      "query": "scientific document ranking",
+      "source": "cyberleninka",
+      "fetched": 18,
+      "accepted": 18,
+      "with_fulltext": 18,
+      "papers_before": 453,
+      "papers_after": 468
+    },
+    {
+      "query": "literature review automation",
+      "source": "arxiv",
+      "fetched": 18,
+      "accepted": 18,
+      "with_fulltext": 17,
+      "papers_before": 468,
+      "papers_after": 485
+    },
+    {
+      "query": "literature review automation",
+      "source": "cyberleninka",
+      "fetched": 18,
+      "accepted": 18,
+      "with_fulltext": 18,
+      "papers_before": 485,
+      "papers_after": 503
+    }
+  ]
+}

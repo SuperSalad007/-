@@ -1,0 +1,107 @@
+{
+  "q01": [
+    "cyberleninka:izuchenie-nauchnyh-istochnikov-na-predmet-nalichiya-i-raskrytiya-v-nih-opredeleniya-ponyatiya-gospitalizatsiya",
+    "cyberleninka:geneticheskiy-algoritm-dlya-uluchsheniya-kachestva-semanticheskogo-poiska-po-tekstam-nauchnyh-publikatsiy",
+    "cyberleninka:implementatsiya-kategorii-tozhdestva-v-nazvaniyah-publitsisticheskih-i-nauchnyh-tekstov",
+    "cyberleninka:sistema-analiza-i-vizualizatsii-dlya-kross-yazykovoy-identifikatsii-avtorov-nauchnyh-publikatsiy",
+    "arxiv:2207.01888"
+  ],
+  "q02": [
+    "cyberleninka:comparative-evaluation-of-sparse-dense-and-hybrid-information-retrieval-methods-with-llm-authored-queries-on-a-domain-specific-nlp",
+    "openalex:W1532325895",
+    "arxiv:2109.08133",
+    "cyberleninka:cross-lingual-similar-document-retrieval-methods",
+    "arxiv:2103.16669"
+  ],
+  "q03": [
+    "arxiv:2304.11095",
+    "arxiv:2204.11314",
+    "cyberleninka:embedding-based-retrieval-measures-of-threshold-recall-and-precision-to-evaluate-product-search",
+    "arxiv:2410.14609",
+    "cyberleninka:analiz-metodov-semanticheskogo-poiska-informatsionnyh-resursov"
+  ],
+  "q04": [
+    "cyberleninka:primenenie-vektornyh-baz-dannyh-dlya-semanticheskogo-poiska-po-tekstovym-dokumentam",
+    "arxiv:2604.16416",
+    "arxiv:1804.10877",
+    "cyberleninka:izuchenie-nauchnyh-istochnikov-na-predmet-nalichiya-i-raskrytiya-v-nih-opredeleniya-ponyatiya-gospitalizatsiya",
+    "arxiv:2406.15294"
+  ],
+  "q05": [
+    "arxiv:1611.00097",
+    "arxiv:2005.01008",
+    "cyberleninka:vozrastanie-roli-otkrytyh-bibliograficheskih-dannyh-v-usloviyah-ogranicheniya-dostupa-k-kommercheskim-informatsionnym-sistemam",
+    "arxiv:2306.04335",
+    "cyberleninka:varianty-dostupa-k-resursam-dlya-issledovateley-gde-iskat-resursy-po-tehnicheskim-naukam"
+  ],
+  "q06": [
+    "cyberleninka:cross-lingual-similar-document-retrieval-methods",
+    "arxiv:2610.15837",
+    "cyberleninka:sistema-analiza-i-vizualizatsii-dlya-kross-yazykovoy-identifikatsii-avtorov-nauchnyh-publikatsiy",
+    "cyberleninka:izuchenie-nauchnyh-istochnikov-na-predmet-nalichiya-i-raskrytiya-v-nih-opredeleniya-ponyatiya-gospitalizatsiya",
+    "openalex:W1532325895"
+  ],
+  "q07": [
+    "cyberleninka:comparative-evaluation-of-sparse-dense-and-hybrid-information-retrieval-methods-with-llm-authored-queries-on-a-domain-specific-nlp",
+    "cyberleninka:informatsionnyy-poisk-v-informatike-i-bibliotekovedenii",
+    "arxiv:2604.16416",
+    "arxiv:2411.18583",
+    "arxiv:2301.05508"
+  ],
+  "q08": [
+    "arxiv:2403.03516",
+    "arxiv:2509.09459",
+    "arxiv:2608.02189",
+    "arxiv:2204.02363",
+    "arxiv:2108.06279"
+  ],
+  "q09": [
+    "cyberleninka:izuchenie-nauchnyh-istochnikov-na-predmet-nalichiya-i-raskrytiya-v-nih-opredeleniya-ponyatiya-gospitalizatsiya",
+    "cyberleninka:geneticheskiy-algoritm-dlya-uluchsheniya-kachestva-semanticheskogo-poiska-po-tekstam-nauchnyh-publikatsiy",
+    "cyberleninka:vozrastanie-roli-otkrytyh-bibliograficheskih-dannyh-v-usloviyah-ogranicheniya-dostupa-k-kommercheskim-informatsionnym-sistemam",
+    "arxiv:1611.00097",
+    "arxiv:2207.01888"
+  ],
+  "q10": [
+    "cyberleninka:tematicheskiy-informatsionnyy-poisk",
+    "cyberleninka:obzor-sovremennyh-issledovaniy-informatsionnogo-poiska",
+    "cyberleninka:problemy-i-perspektivy-informatsionnogo-poiska",
+    "cyberleninka:informatsionnyy-poisk-v-informatike-i-bibliotekovedenii",
+    "cyberleninka:sistemy-informatsionnogo-poiska-v-seti-internet"
+  ],
+  "q11": [
+    "cyberleninka:izuchenie-nauchnyh-istochnikov-na-predmet-nalichiya-i-raskrytiya-v-nih-opredeleniya-ponyatiya-gospitalizatsiya",
+    "arxiv:1804.10877",
+    "cyberleninka:geneticheskiy-algoritm-dlya-uluchsheniya-kachestva-semanticheskogo-poiska-po-tekstam-nauchnyh-publikatsiy",
+    "cyberleninka:vozrastanie-roli-otkrytyh-bibliograficheskih-dannyh-v-usloviyah-ogranicheniya-dostupa-k-kommercheskim-informatsionnym-sistemam",
+    "arxiv:2406.15294"
+  ],
+  "q12": [
+    "cyberleninka:ob-odnom-podhode-k-realizatsii-semanticheskogo-poiska-dokumentov-v-elektronnyh-bibliotekah",
+    "cyberleninka:tematicheskiy-informatsionnyy-poisk",
+    "cyberleninka:informatsionnyy-poisk-v-informatike-i-bibliotekovedenii",
+    "cyberleninka:comparative-evaluation-of-sparse-dense-and-hybrid-information-retrieval-methods-with-llm-authored-queries-on-a-domain-specific-nlp",
+    "cyberleninka:obzor-sovremennyh-issledovaniy-informatsionnogo-poiska"
+  ],
+  "q13": [
+    "arxiv:1504.02261",
+    "arxiv:2005.01008",
+    "cyberleninka:dvuhstupenchataya-semanticheskaya-klasterizatsiya-embeddingov-kak-alternativa-lda-dlya-infometricheskogo-analiza-otraslevyh",
+    "arxiv:2511.22965",
+    "arxiv:2610.11818"
+  ],
+  "q14": [
+    "arxiv:2301.12293",
+    "cyberleninka:metody-paper2vec-i-cite2vec-dlya-analiza-kollektsiy-nauchnyh-publikatsiy-6",
+    "arxiv:2410.12601",
+    "arxiv:2503.02695",
+    "arxiv:2012.11333"
+  ],
+  "q15": [
+    "arxiv:2205.02303",
+    "arxiv:2108.06279",
+    "cyberleninka:sravnitelnyy-analiz-metodov-informatsionnogo-poiska-v-rag-sistemah-na-russkoyazychnyh-tekstovyh-dannyh",
+    "arxiv:2504.05181",
+    "arxiv:2403.03516"
+  ]
+}

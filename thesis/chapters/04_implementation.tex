@@ -26,7 +26,7 @@ Web API & FastAPI~\cite{fastapi} & Flask, Django & Flask беднее контр
 
 \subsection{Серверная часть}
 
-Серверная часть реализуется на FastAPI: маршруты ingest/search/stats, модели данных Pydantic, слой доступа к SQLite и Chroma. Коннекторы arXiv, OpenAlex, Semantic Scholar и задел под КиберЛенинку выносятся в отдельные модули с единым OA-фильтром.
+Серверная часть реализуется на FastAPI: маршруты ingest/search/stats, модели данных Pydantic, слой доступа к SQLite и Chroma. Коннекторы arXiv, OpenAlex, Semantic Scholar и КиберЛенинка вынесены в отдельные модули с единым OA-фильтром. На этапе ingest выполняется извлечение полного текста (PDF/HTML), двухуровневый чанкинг, эмбеддинги чанков и автоматическое присвоение меток ACM~CCS по сходству title+abstract с описаниями узлов рубрикатора.
 
 \subsection{Клиентская часть}
 

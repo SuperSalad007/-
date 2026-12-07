@@ -1,0 +1,17 @@
+[
+  {"id": "q01", "lang": "en", "text": "semantic search of scientific publications"},
+  {"id": "q02", "lang": "en", "text": "dense retrieval for academic papers"},
+  {"id": "q03", "lang": "en", "text": "neural information retrieval embeddings"},
+  {"id": "q04", "lang": "en", "text": "vector search over scholarly literature"},
+  {"id": "q05", "lang": "en", "text": "open access literature recommendation"},
+  {"id": "q06", "lang": "en", "text": "cross lingual scientific document retrieval"},
+  {"id": "q07", "lang": "en", "text": "passage retrieval for research articles"},
+  {"id": "q08", "lang": "en", "text": "multilingual dense retrieval"},
+  {"id": "q09", "lang": "ru", "text": "семантический поиск научных публикаций"},
+  {"id": "q10", "lang": "ru", "text": "информационный поиск по открытым статьям"},
+  {"id": "q11", "lang": "ru", "text": "векторный поиск научной литературы"},
+  {"id": "q12", "lang": "ru", "text": "эмбеддинги документов для поиска статей"},
+  {"id": "q13", "lang": "ru", "text": "подбор OA источников по теме исследования"},
+  {"id": "q14", "lang": "en", "text": "ACM CCS based scientific paper classification"},
+  {"id": "q15", "lang": "en", "text": "hybrid BM25 and dense retrieval for papers"}
+]
